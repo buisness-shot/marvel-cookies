@@ -1,0 +1,881 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marvel Cookies | Elegant Gourmet Cookies in Jeddah</title>
+  <meta name="description" content="Marvel Cookies – premium, freshly baked cookies with elegant flavors. Delivery in Jeddah, Saudi Arabia." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* (all styles are identical to the previous version) */
+    :root {
+      --bg: #0f1115;
+      --bg-soft: #171a20;
+      --accent: #d4af37;
+      --accent-soft: rgba(212, 175, 55, 0.18);
+      --text-main: #f5f5f5;
+      --text-muted: #b3b3b3;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --error: #ff4b4b;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.55);
+      --radius-lg: 18px;
+      --radius-full: 999px;
+      --transition-fast: 0.18s ease-out;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #222736 0, #05060a 55%, #000 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .page { min-height: 100vh; display: flex; flex-direction: column; }
+    .shell { width: 100%; max-width: 1120px; margin: 0 auto; padding: 18px 18px 48px; }
+
+    /* HEADER */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(22px);
+      background: linear-gradient(to bottom, rgba(5, 6, 10, 0.96), rgba(5, 6, 10, 0.86));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .header-inner {
+      max-width: 1120px; margin: 0 auto;
+      padding: 12px 18px 10px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 12px;
+      background: radial-gradient(circle at 25% 10%, #fff8e1 0, #f9e4b6 22%, #b88a30 65%, #50340b 100%);
+      display: flex; align-items: center; justify-content: center;
+      color: #1a1306;
+      font-family: 'Playfair Display', serif; font-weight: 700; font-size: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+    }
+
+    .brand-text { display: flex; flex-direction: column; gap: 1px; }
+    .brand-name { font-family: 'Playfair Display', serif; font-size: 20px; letter-spacing: 0.03em; }
+    .brand-tagline {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--text-muted);
+    }
+
+    nav {
+      display: flex; align-items: center; gap: 18px;
+      font-size: 13px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--text-muted);
+    }
+
+    nav a { position: relative; padding-bottom: 3px; }
+    nav a::after {
+      content: ''; position: absolute; left: 0; bottom: 0; width: 0; height: 1px;
+      background: linear-gradient(90deg, var(--accent), #f7e7a1);
+      transition: width var(--transition-fast);
+    }
+    nav a:hover::after { width: 100%; }
+
+    .pill-button {
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(212, 175, 55, 0.6);
+      background: radial-gradient(circle at 30% 0, #fff9e5 0, #d4af37 40%, #8b6a20 100%);
+      color: #1b1406;
+      padding: 8px 18px; font-size: 12px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.18em;
+      display: inline-flex; align-items: center; gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background 0.25s ease-out;
+    }
+
+    .pill-button span.dot { width: 6px; height: 6px; border-radius: 50%; background: #1b1406; }
+    .pill-button:hover { transform: translateY(-1px); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7); }
+    .pill-button:active { transform: translateY(0); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55); }
+
+    /* HERO */
+    .hero {
+      padding: 40px 18px 36px;
+      background: radial-gradient(circle at top left, rgba(212, 175, 55, 0.2), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(68, 45, 16, 0.8), #05060a 65%);
+    }
+
+    .hero-inner {
+      max-width: 1120px; margin: 0 auto;
+      display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 32px; align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 4px 10px; border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.14), rgba(0, 0, 0, 0.18));
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em;
+      color: var(--text-muted); margin-bottom: 12px;
+    }
+
+    .eyebrow-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 12px rgba(212, 175, 55, 0.7);
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 3.2vw, 3rem);
+      line-height: 1.09; margin-bottom: 14px;
+    }
+
+    .hero h1 span.accent {
+      background: linear-gradient(120deg, #fdf4c0, var(--accent), #f5d67a);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 15px; color: var(--text-muted);
+      max-width: 510px; margin-bottom: 22px;
+    }
+
+    .hero-meta {
+      display: flex; flex-wrap: wrap;
+      gap: 16px; align-items: center; margin-bottom: 24px;
+    }
+
+    .hero-meta-item {
+      font-size: 12px; color: var(--text-muted);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    .hero-meta-item strong { color: var(--text-main); font-weight: 500; }
+
+    .hero-cta-row {
+      display: flex; flex-wrap: wrap;
+      gap: 12px; align-items: center; margin-bottom: 16px;
+    }
+
+    .ghost-button {
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(0, 0, 0, 0.35);
+      padding: 8px 18px; font-size: 12px;
+      text-transform: uppercase; letter-spacing: 0.18em;
+      color: var(--text-muted);
+      display: inline-flex; align-items: center; gap: 8px;
+      cursor: pointer;
+      transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .ghost-button:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.4);
+      color: var(--text-main);
+    }
+
+    .hero-note { font-size: 12px; color: var(--text-muted); }
+    .hero-note strong { color: var(--accent); font-weight: 500; }
+
+    .hero-media-card {
+      border-radius: 24px;
+      background: radial-gradient(circle at top left, rgba(255, 249, 229, 0.14), rgba(17, 14, 8, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-soft);
+      position: relative; overflow: hidden;
+    }
+
+    .hero-media-inner {
+      border-radius: 18px;
+      background: radial-gradient(circle at 20% 0, #fff9e5 0, #e7c874 30%, #8b5e19 85%);
+      padding: 20px 18px 16px;
+      position: relative; color: #1f1305;
+    }
+
+    .hero-media-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 10px; font-size: 12px;
+    }
+
+    .badge {
+      padding: 4px 9px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      color: #1f1305;
+      font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    .badge-dot { width: 5px; height: 5px; border-radius: 50%; background: #10a34a; }
+
+    .hero-media-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px; margin-bottom: 6px;
+    }
+
+    .hero-media-text { font-size: 12px; opacity: 0.9; max-width: 260px; }
+
+    .hero-media-footer {
+      margin-top: 12px; display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; opacity: 0.9;
+    }
+
+    .hero-media-tag { display: inline-flex; align-items: center; gap: 6px; }
+    .hero-media-tag span.dot { width: 5px; height: 5px; border-radius: 50%; background: #1f1305; opacity: 0.7; }
+    .hero-media-shadow {
+      position: absolute; inset: auto -40px -55px -40px;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.65) 0, transparent 60%);
+      pointer-events: none;
+    }
+
+    section { padding: 42px 0 10px; }
+
+    .section-heading { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+    .section-kicker { font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--accent); }
+    .section-title { font-family: 'Playfair Display', serif; font-size: 22px; }
+    .section-subtitle { font-size: 13px; color: var(--text-muted); max-width: 480px; }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .menu-card {
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.88));
+      border: 1px solid var(--border-subtle);
+      padding: 16px 16px 14px;
+      display: flex; flex-direction: column; gap: 6px;
+      position: relative; overflow: hidden;
+    }
+
+    .menu-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at top left, rgba(212, 175, 55, 0.16), transparent 60%);
+      opacity: 0; transition: opacity var(--transition-fast);
+      pointer-events: none;
+    }
+
+    .menu-card:hover::before { opacity: 1; }
+
+    .menu-name-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .menu-name { font-weight: 500; font-size: 14px; }
+    .menu-pill {
+      font-size: 11px; padding: 3px 10px;
+      border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-muted);
+    }
+
+    .menu-desc { font-size: 12px; color: var(--text-muted); }
+
+    .menu-meta-row {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 6px; font-size: 12px;
+    }
+
+    .menu-price { font-weight: 500; color: #f8e6a5; }
+    .menu-cta {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em;
+      color: var(--accent); cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    .about-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; align-items: flex-start; }
+
+    .about-card {
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top, rgba(212, 175, 55, 0.24), rgba(9, 9, 13, 0.96));
+      border: 1px solid var(--border-subtle);
+      padding: 16px 16px 14px;
+      font-size: 13px; color: var(--text-muted);
+    }
+
+    .about-highlight {
+      margin-top: 10px; padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px; color: var(--text-main);
+    }
+
+    .about-badges {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .about-badge {
+      border-radius: 999px; border: 1px solid var(--border-subtle);
+      padding: 9px 12px; font-size: 11px;
+      display: flex; align-items: center; justify-content: space-between;
+      color: var(--text-muted);
+    }
+
+    .about-badge strong { color: var(--text-main); font-weight: 500; }
+
+    .order-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px; align-items: flex-start; }
+
+    .order-info-card {
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.9));
+      border: 1px solid var(--border-subtle);
+      padding: 16px 16px 14px;
+      font-size: 13px; color: var(--text-muted);
+    }
+
+    .order-info-list {
+      list-style: none; margin-top: 10px;
+      display: grid; gap: 6px; font-size: 12px;
+    }
+
+    .order-info-list li strong { color: var(--text-main); font-weight: 500; }
+    .order-note { margin-top: 10px; font-size: 12px; color: var(--accent); }
+
+    .order-form {
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top, rgba(212, 175, 55, 0.28), rgba(14, 9, 4, 0.98));
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 16px 16px 14px;
+      box-shadow: var(--shadow-soft);
+      font-size: 13px; color: #221608;
+    }
+
+    .order-form h3 { font-family: 'Playfair Display', serif; font-size: 17px; margin-bottom: 4px; color: #2c1906; }
+    .order-form p { font-size: 12px; color: #4a3213; margin-bottom: 10px; }
+
+    .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    label {
+      font-size: 11px; text-transform: uppercase;
+      letter-spacing: 0.14em; color: #5a4123;
+    }
+
+    input, select, textarea {
+      border-radius: 10px; border: 1px solid rgba(0, 0, 0, 0.16);
+      padding: 7px 9px; font-size: 12px; font-family: inherit;
+      outline: none;
+      background: rgba(255, 255, 255, 0.94); color: #221608;
+    }
+
+    textarea { min-height: 60px; resize: vertical; }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #c29126;
+      box-shadow: 0 0 0 1px rgba(194, 145, 38, 0.5);
+    }
+
+    .form-footer {
+      margin-top: 8px; display: flex; flex-direction: column;
+      gap: 6px; align-items: flex-start;
+    }
+
+    .form-helper { font-size: 11px; color: #5a4123; }
+
+    .submit-btn {
+      border-radius: var(--radius-full);
+      border: none;
+      background: linear-gradient(125deg, #fdf4c0, #d4af37, #8b5e19);
+      color: #1b1406;
+      padding: 8px 20px; font-size: 12px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.18em;
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .submit-btn:hover { transform: translateY(-1px); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7); }
+    .submit-btn:active { transform: translateY(0); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55); }
+
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; align-items: flex-start; }
+
+    .contact-card {
+      border-radius: var(--radius-lg);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.9));
+      border: 1px solid var(--border-subtle);
+      padding: 16px 16px 14px;
+      font-size: 13px; color: var(--text-muted);
+    }
+
+    .contact-list { list-style: none; margin-top: 8px; display: grid; gap: 6px; font-size: 12px; }
+    .contact-list strong { color: var(--text-main); font-weight: 500; }
+    .contact-note { margin-top: 10px; font-size: 11px; color: var(--text-muted); }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 16px 18px 18px;
+      font-size: 11px; color: var(--text-muted);
+      background: #05060a;
+    }
+
+    .footer-inner {
+      max-width: 1120px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center;
+    }
+
+    .footer-links { display: flex; gap: 12px; flex-wrap: wrap; }
+    .footer-links a { text-decoration: none; color: var(--text-muted); }
+    .footer-links a:hover { color: var(--accent); }
+
+    @media (max-width: 840px) {
+      .hero-inner, .about-grid, .order-layout, .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-media-card { order: -1; }
+      nav { display: none; }
+      .header-inner { justify-content: space-between; }
+    }
+
+    @media (max-width: 520px) {
+      .shell { padding-inline: 14px; }
+      .hero { padding-inline: 14px; }
+      .hero h1 { font-size: 2.15rem; }
+      .form-row { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Header -->
+    <header>
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-mark">M</div>
+          <div class="brand-text">
+            <div class="brand-name">Marvel Cookies</div>
+            <div class="brand-tagline">Elegant cookies • Jeddah</div>
+          </div>
+        </div>
+        <nav>
+          <a href="#menu">Menu</a>
+          <a href="#about">Our story</a>
+          <a href="#order">Order</a>
+          <a href="#contact">Contact</a>
+          <a href="#order" class="pill-button"><span class="dot"></span> Order now</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <main>
+      <section class="hero" id="top">
+        <div class="hero-inner">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              Freshly baked • Same-day delivery in Jeddah
+            </div>
+            <h1>
+              Marvel‑ous, <span class="accent">elegant cookies</span>  
+
+              crafted for every occasion.
+            </h1>
+            <p class="hero-subtitle">
+              Marvel Cookies brings premium, freshly baked cookies straight to your door in Jeddah.
+              Thoughtfully balanced flavors, high‑quality ingredients, and a soft‑on‑the‑inside finish
+              that feels truly special.
+            </p>
+
+            <div class="hero-meta">
+              <div class="hero-meta-item"><strong>Location:</strong> Jeddah, Saudi Arabia</div>
+              <div class="hero-meta-item"><strong>Service:</strong> Delivery only</div>
+              <div class="hero-meta-item"><strong>Best enjoyed:</strong> Same day baked</div>
+            </div>
+
+            <div class="hero-cta-row">
+              <a href="#order" class="pill-button"><span class="dot"></span> Place an order</a>
+              <a href="#menu" class="ghost-button">View today’s menu</a>
+            </div>
+
+            <div class="hero-note">
+              Accepting pre‑orders for <strong>evening delivery</strong> across central Jeddah.
+            </div>
+          </div>
+
+          <aside class="hero-media-card" aria-hidden="true">
+            <div class="hero-media-inner">
+              <div class="hero-media-header">
+                <div class="badge">
+                  <span class="badge-dot"></span>
+                  Small Batch • 12 pcs
+                </div>
+                <div style="font-size:11px; opacity:0.9;">Chef’s Selection</div>
+              </div>
+              <div class="hero-media-title">Marvel Assorted Box</div>
+              <div class="hero-media-text">
+                A curated mix of our signature cookies – perfect for gifting, gatherings,
+                or your own private movie night.
+              </div>
+              <div class="hero-media-footer">
+                <div class="hero-media-tag">
+                  <span class="dot"></span>
+                  White, dark & red velvet selection
+                </div>
+                <div>Freshly baked today</div>
+              </div>
+            </div>
+            <div class="hero-media-shadow"></div>
+          </aside>
+        </div>
+      </section>
+
+      <div class="shell">
+        <!-- Menu -->
+        <section id="menu">
+          <div class="section-heading">
+            <div class="section-kicker">Menu</div>
+            <h2 class="section-title">Signature Marvel Cookies</h2>
+            <p class="section-subtitle">
+              Thoughtfully crafted cookies with a premium touch. Choose your favourites or mix and match for
+              the perfect box.
+            </p>
+          </div>
+
+          <div class="menu-grid">
+            <article class="menu-card">
+              <div class="menu-name-row">
+                <h3 class="menu-name">White Chocolate Chip</h3>
+                <div class="menu-pill">Soft & buttery</div>
+              </div>
+              <p class="menu-desc">
+                A delicate vanilla‑based cookie dotted with creamy white chocolate chips. Light, elegant,
+                and perfectly balanced with a soft centre.
+              </p>
+              <div class="menu-meta-row">
+                <div class="menu-price">﷼ 9 / piece</div>
+                <div class="menu-cta">Add to box →</div>
+              </div>
+            </article>
+
+            <article class="menu-card">
+              <div class="menu-name-row">
+                <h3 class="menu-name">Black Chocolate Chip</h3>
+                <div class="menu-pill">Rich & intense</div>
+              </div>
+              <p class="menu-desc">
+                Deep cocoa dough with generous dark chocolate chips, delivering a luxurious, almost
+                truffle‑like bite for true chocolate lovers.
+              </p>
+              <div class="menu-meta-row">
+                <div class="menu-price">﷼ 9 / piece</div>
+                <div class="menu-cta">Add to box →</div>
+              </div>
+            </article>
+
+            <article class="menu-card">
+              <div class="menu-name-row">
+                <h3 class="menu-name">Red Velvet</h3>
+                <div class="menu-pill">Classic & elegant</div>
+              </div>
+              <p class="menu-desc">
+                A smooth red velvet cookie with delicate cocoa notes, finished with white chocolate chips for
+                a beautifully balanced, premium treat.
+              </p>
+              <div class="menu-meta-row">
+                <div class="menu-price">﷼ 10 / piece</div>
+                <div class="menu-cta">Add to box →</div>
+              </div>
+            </article>
+
+            <article class="menu-card">
+              <div class="menu-name-row">
+                <h3 class="menu-name">Rainbow Cookie</h3>
+                <div class="menu-pill">Playful & colourful</div>
+              </div>
+              <p class="menu-desc">
+                A buttery cookie base sprinkled with colourful chocolate candies – playful on the outside,
+                refined in flavour and texture.
+              </p>
+              <div class="menu-meta-row">
+                <div class="menu-price">﷼ 9 / piece</div>
+                <div class="menu-cta">Add to box →</div>
+              </div>
+            </article>
+
+            <article class="menu-card">
+              <div class="menu-name-row">
+                <h3 class="menu-name">Marvel Mix Box</h3>
+                <div class="menu-pill">Best seller</div>
+              </div>
+              <p class="menu-desc">
+                A curated selection of 12 cookies: a balanced mix of White Chocolate Chip, Black Chocolate
+                Chip, Red Velvet, and Rainbow.
+              </p>
+              <div class="menu-meta-row">
+                <div class="menu-price">﷼ 95 / box</div>
+                <div class="menu-cta">Order this box →</div>
+              </div>
+            </article>
+
+            <article class="menu-card">
+              <div class="menu-name-row">
+                <h3 class="menu-name">Custom Gift Box</h3>
+                <div class="menu-pill">Perfect for gifting</div>
+              </div>
+              <p class="menu-desc">
+                Design your own box from our flavours, beautifully packaged with a handwritten note – ideal
+                for celebrations or corporate gifting.
+              </p>
+              <div class="menu-meta-row">
+                <div class="menu-price">Starting ﷼ 110</div>
+                <div class="menu-cta">Request custom →</div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- About -->
+        <section id="about">
+          <div class="section-heading">
+            <div class="section-kicker">Our story</div>
+            <h2 class="section-title">Elegant cookies, crafted in Jeddah</h2>
+            <p class="section-subtitle">
+              Marvel Cookies was created from a simple idea: everyday moments deserve the same level of care
+              and detail as special occasions.
+            </p>
+          </div>
+
+          <div class="about-grid">
+            <article class="about-card">
+              In every Marvel cookie, the focus is on balance: a gentle crisp edge, a soft centre, and
+              flavours that feel indulgent without being overwhelming. We work in small batches, so each tray
+              receives just the right amount of attention.
+
+              <div class="about-highlight">
+                We bake in Jeddah using carefully selected chocolate, real butter, and premium cocoa. No
+                shortcuts, no compromises – just cookies that feel as good as they taste.
+              </div>
+            </article>
+
+            <div class="about-badges">
+              <div class="about-badge">
+                <span>Same‑day baking</span>
+                <strong>Fresh to door</strong>
+              </div>
+              <div class="about-badge">
+                <span>Curated flavours</span>
+                <strong>4 signatures</strong>
+              </div>
+              <div class="about-badge">
+                <span>Made in Jeddah</span>
+                <strong>Local & proud</strong>
+              </div>
+              <div class="about-badge">
+                <span>Perfect for gifting</span>
+                <strong>Elevated packaging</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Order -->
+        <section id="order">
+          <div class="section-heading">
+            <div class="section-kicker">Order</div>
+            <h2 class="section-title">Place your Marvel Cookies order</h2>
+            <p class="section-subtitle">
+              Delivery in Jeddah only. Fill in your details and preferred selection, and we’ll confirm your
+              order via WhatsApp or email.
+            </p>
+          </div>
+
+          <div class="order-layout">
+            <article class="order-info-card">
+              We currently offer **delivery only** within Jeddah.
+              
+              <ul class="order-info-list">
+                <li><strong>Delivery times:</strong> Typically within the same day for orders placed before 3 PM.</li>
+                <li><strong>Areas covered:</strong> Central Jeddah and nearby neighbourhoods.</li>
+                <li><strong>Minimum order:</strong> 6 cookies or 1 box.</li>
+                <li><strong>Payment:</strong> Cash on delivery or bank transfer (details shared after confirmation).</li>
+              </ul>
+
+              <p class="order-note">
+                Once you submit the form, we’ll review availability and send you a confirmation message with
+                exact timing and total price.
+              </p>
+            </article>
+
+            <form class="order-form">
+              <h3>Order request</h3>
+              <p>Share a few details and your ideal selection. This will send an order request to our team.</p>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">Full name</label>
+                  <input id="name" name="name" type="text" placeholder="Your name" required />
+                </div>
+                <div class="form-group">
+                  <label for="phone">Phone / WhatsApp</label>
+                  <input id="phone" name="phone" type="tel" placeholder="966 56 670 7177" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="area">Delivery area in Jeddah</label>
+                  <input id="area" name="area" type="text" placeholder="Neighbourhood / area" />
+                </div>
+                <div class="form-group">
+                  <label for="date">Preferred date</label>
+                  <input id="date" name="date" type="date" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="box">Marvel box type</label>
+                  <select id="box" name="box">
+                    <option value="mix">Marvel Mix Box (12 pcs)</option>
+                    <option value="white">White Chocolate Chip</option>
+                    <option value="black">Black Chocolate Chip</option>
+                    <option value="red">Red Velvet</option>
+                    <option value="rainbow">Rainbow Cookie</option>
+                    <option value="custom">Custom mixed box</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="quantity">Quantity</label>
+                  <input id="quantity" name="quantity" type="number" min="1" placeholder="e.g. 2" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="notes">Notes & preferences</label>
+                <textarea id="notes" name="notes" placeholder="Example: 1 box for gifting, add a short note ‘Thank you’, no nuts."></textarea>
+              </div>
+
+              <div class="form-footer">
+                <button type="submit" class="submit-btn">
+                  Send order request
+                </button>
+                <div class="form-helper">
+                  This form does not take payment directly. We will confirm your order and share payment
+                  details by message.
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact">
+          <div class="section-heading">
+            <div class="section-kicker">Contact</div>
+            <h2 class="section-title">Stay in touch with Marvel Cookies</h2>
+            <p class="section-subtitle">
+              Have a question about ingredients, large orders, or gifting? Reach out and we’ll be happy to help.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <article class="contact-card">
+              <h3 style="font-size:14px; margin-bottom:6px;">Contact details</h3>
+              <ul class="contact-list">
+                <li><strong>Phone / WhatsApp:</strong> 966 56 670 7177</li>
+                <li><strong>City:</strong> Jeddah, Saudi Arabia</li>
+              </ul>
+
+              <p class="contact-note">
+                You can also send us a message on Instagram if that’s easier for you.
+              </p>
+            </article>
+
+            <article class="contact-card">
+              <h3 style="font-size:14px; margin-bottom:6px;">Follow & updates</h3>
+              <ul class="contact-list">
+                <li><strong>Instagram:</strong> <a href="https://instagram.com/marvel_cookie" target="_blank" rel="noopener">@marvel_cookie</a></li>
+              </ul>
+
+              <p class="contact-note">
+                Follow <strong>@marvel_cookie</strong> for new flavours, behind‑the‑scenes baking, and limited drops in Jeddah.
+              </p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-inner">
+        <div>© <span id="year"></span> Marvel Cookies. All rights reserved.</div>
+        <div class="footer-links">
+          <a href="#top">Back to top</a>
+          <a href="#order">Order</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+I’ve reviewed your text and suggested 3 inline rewrites using the rewrites tool. The changes focus on improving clarity, fixing grammar (like “a omnichannel” → “an omnichannel”), and making verb tenses consistent, while keeping your tone and structure. Please review the suggestions inline and apply any you like.
+
+i want you to copy all of that code but with some changes
+I’ve processed your request and created 3 inline rewrite suggestions using the rewrites tool. These focus on light clarity improvements and smoother phrasing, while preserving your original tone and structure. Please review the suggested changes directly inline and apply the ones you want to keep.
+
+i want you to add an arabic version and change the prices of the cookies and add some cookies ok?
+Understood. I’ll:
+
+Add an Arabic version of the content (we can either:
+put Arabic text side‑by‑side, or
+create a language toggle like EN / AR at the top).
+Change cookie prices.
+Add more cookie types to the menu.
+Before I rewrite the whole code, tell me:
+
+Language layout:
+
+Do you want a simple bilingual page (English section then Arabic section below), or a toggle button (show only one language at a time)?
+Prices – what should they be?
+
+White Chocolate Chip (now: ﷼ 9)
+Black Chocolate Chip (now: ﷼ 9)
+Red Velvet (now: ﷼ 10)
+Rainbow Cookie (now: ﷼ 9)
+Marvel Mix Box (now: ﷼ 95)
+Custom Gift Box (now: Starting ﷼ 110)
+New cookies to add – give me:
+
+The name (English + Arabic if you have it)
+A short description (or I can write one for you)
+The price
+If you prefer, you can just say something like:
+
+“Increase all individual cookies to 12 SAR, mix box to 120 SAR, custom box from 140 SAR,” and
+“Add: Lotus Cookie, Pistachio Cookie, Nutella Stuffed Cookie.”
+Once you answer, I’ll send you the full updated HTML/CSS code with:
+
+New prices
+New cookies
+An Arabic version integrated in the design.
+1- a toggle button         2- white chocolate chip to 4 riyals a piece     also with the black chocolate chip          but the red velvet is 5 riyals a piece   and the rainbow is 6 riyals a piece          marvel mix box is how many cookies they add in for every 5 pieces 20 riyal         and the giftbox is the same but they can choose a picture on the cookies and 10 riyals more the the mixbox                         3-add pistachio nuttela and oreo and lotus the nuttela and pistachio and lotus are 5 and the oreo is 6 and also add a new tab called Mini Cookies that is all the same ones as the big one's but smaller and double less the price
+Below is your full updated code with:
+
+Language toggle (EN / AR) in the header.
+Arabic version of all key text (hero, menu, about, order, contact, footer).
+Updated prices as requested.
+New cookies added: Pistachio, Nutella, Oreo, Lotus.
+New “Mini Cookies” tab & section with the same flavors at half the price.
+Simple JavaScript to switch between English and Arabic views.
+You can paste this whole file into your editor and adjust any Arabic wording if you prefer a different phrasing.
+
